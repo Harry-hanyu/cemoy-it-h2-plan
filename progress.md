@@ -4,11 +4,27 @@
 
 实质推进时必须：①更新本文件（状态/阻塞/下一步/可复制命令）；②未禁止则相关改动+本文件一并 `commit` + `push`；③说「先别提交/先别推」则只改本地；④密钥/`*.local.env`/token 禁止进 Git；⑤业财口径以字典 **v4** 为准（批发/跨境；成本按天次日生效；Ozon 四套时间与 ADS01 GMV/GSV 见 v4）。开工先 `git pull` + 读本文件，勿假设其它窗口已推过。
 
+## 当前状态（2026-12-15）· 阶段盘点与编制影响（老板一页图）
+
+- **图片+文**：`Desktop/韩路/阶段盘点与编制影响-2026-12-15.png` / `.md`
+- **对照规划**：https://harry-hanyu.github.io/it-h2-plan/
+- **结论**：接入阶段基本完成 → 进入重开发；核心卡点＝表产量 + 利润指标建模；**Coupang 暂缓不做**
+- **编制**：马上招 A工程+B业财（约15K）；天表验收稳住后再视情况补第3人
+- **配套网页**：`https://harry-hanyu.github.io/cemoy-it-h2-plan/staffing.html`
+
+### 可复制命令
+
+```bash
+open ~/Desktop/韩路/阶段盘点与编制影响-2026-12-15.png
+open https://harry-hanyu.github.io/it-h2-plan/
+open https://harry-hanyu.github.io/cemoy-it-h2-plan/staffing.html
+```
+
 ## 当前状态（2026-12-15）· 人员编制决策页（老板拍板）
 
-- **网页**：`staffing.html`（源 `docs/人员编制决策-老板汇报-2026-12.html`；Pages 同步 `public/staffing.html`）
+- **网页**：`staffing.html`（源 `docs/人员编制决策-老板汇报-2026-12.html`）
 - **内容**：讲清「10 号」= 效率目标；入职主线=多口径天表→净利润；建议现招 **A 工程 + B 跨境业财** 各约 **15K**；给老板三选一拍板
-- **打开**：`https://harry-hanyu.github.io/cemoy-it-h2-plan/staffing.html`（push 后）或本地 `open staffing.html`
+- **打开**：`https://harry-hanyu.github.io/cemoy-it-h2-plan/staffing.html`
 
 ### 可复制
 
