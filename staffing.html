@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>业财一体化 · 人员编制决策（请老板拍板）</title>
+  <style>
+    :root {
+      --bg: #f2f0eb;
+      --paper: #fffcf7;
+      --ink: #15202b;
+      --muted: #5a6472;
+      --line: #d5d0c6;
+      --accent: #0b4f45;
+      --soft: #e7f2ef;
+      --soft-2: #eef1f6;
+      --warn: #8a4b12;
+      --warn-bg: #f7f0e6;
+      --card: #fff;
+      --shadow: 0 10px 30px rgba(21, 32, 43, .06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #e8efe9 0, transparent 260px),
+        var(--bg);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 18px 80px; }
+    .hero, .card, .ask {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 32px 32px 24px; margin-bottom: 14px; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .14em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .lead { margin: 0; color: var(--muted); max-width: 52em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    }
+    .tag.gray { background: var(--soft-2); color: #334155; border-color: var(--line); }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      margin: 0 0 18px; padding: 12px 16px;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      font-size: 13px;
+    }
+    .nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .nav a:hover { text-decoration: underline; }
+    section { margin: 18px 0; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -.01em;
+    }
+    h2 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; margin-right: 8px;
+      border-radius: 8px; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 700; vertical-align: 2px;
+    }
+    .card { padding: 22px 24px; margin-bottom: 12px; background: var(--card); }
+    .card p { margin: 0 0 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .chain {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chain .step {
+      background: var(--soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chain .step small {
+      display: block; margin-top: 4px; font-weight: 500; color: var(--muted); font-size: 11px;
+    }
+    .arrow-row { text-align: center; color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+    }
+    th { background: var(--soft-2); font-size: 13px; }
+    .duo {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .role {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+    }
+    .role h3 { margin: 0 0 6px; font-size: 18px; color: var(--accent); }
+    .role .pay {
+      display: inline-block; margin: 0 0 12px;
+      font-size: 13px; font-weight: 700; color: var(--warn);
+      background: var(--warn-bg); padding: 4px 10px; border-radius: 999px;
+    }
+    .role ul { margin: 8px 0 0; padding-left: 1.15em; }
+    .role li { margin: 4px 0; }
+    .ask {
+      padding: 24px 26px; margin-top: 8px;
+      border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+      background: linear-gradient(180deg, #f4faf7, var(--paper));
+    }
+    .ask h2 { margin-bottom: 8px; }
+    .opts { display: grid; gap: 10px; margin-top: 14px; }
+    .opt {
+      display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    }
+    .opt .badge {
+      font-size: 12px; font-weight: 800; color: #fff; background: var(--accent);
+      border-radius: 8px; padding: 8px 6px; text-align: center; line-height: 1.3;
+    }
+    .opt.secondary .badge { background: #64748b; }
+    .opt.warn .badge { background: var(--warn); }
+    .foot {
+      margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center;
+    }
+    @media (max-width: 820px) {
+      .chain, .duo { grid-template-columns: 1fr; }
+      .opt { grid-template-columns: 1fr; }
+      .hero, .card, .ask { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">韩路 · 业财一体化 · 人员编制决策</div>
+      <h1>现在要不要招两个人？</h1>
+      <p class="lead">
+        依据：入职后半年度规划（天表先行 → 多口径核对 → 净利润）与 12 月周报水位。
+        本页给老板拍板：是否<strong>立即启动招聘两名约 15K 岗位</strong>。
+      </p>
+      <div class="tags">
+        <span class="tag">编制建议：负责人 + 2</span>
+        <span class="tag">薪资口径：约 15K / 人</span>
+        <span class="tag gray">材料日期：2026-12-15</span>
+        <span class="tag gray">阶段：M2 中 · 天表零件</span>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <a href="#rel">和「10 号」的关系</a>
+      <a href="#now">当前水位</a>
+      <a href="#why">为何现在拍板</a>
+      <a href="#roles">两人画像</a>
+      <a href="#compare">编制对比</a>
+      <a href="#decide">请老板决策</a>
+      <a href="index.html">半年度规划首页</a>
+    </nav>
+
+    <section id="rel">
+      <h2><span class="num">1</span>和「10 号出表」是什么关系</h2>
+      <div class="card">
+        <p><strong>「约 18 号 → 逐步提前到约 10 号」</strong>是半年度的<strong>效率目标</strong>（管理报表出表节奏），不是入职后第一周就直接改财务关账流程。</p>
+        <p class="muted">入职后实际落地主线（规划与周报一致）是：先把经营数据做成可核对的天表，再接到贡献利润 / 净利润，财务自动报表才能稳，出表日才压得下去。</p>
+        <div class="chain">
+          <div class="step">多口径天表<small>运营=支付 · 财务=发货</small></div>
+          <div class="step">成本 / 费用<small>可归因、可对账</small></div>
+          <div class="step">贡献利润<small>渠道 / 店 / 货</small></div>
+          <div class="step">净利润链路<small>月表科目补齐</small></div>
+          <div class="step">出表节奏<small>往 10 号挤</small></div>
+        </div>
+        <p class="arrow-row">招人直接服务中间四步 · 间接服务最后的「10 号」</p>
+        <p style="margin-top:14px"><strong>一句话：</strong>不招人，天表与净利润验收继续拖；「10 号」没有零件可压缩。招对人，先保天表/净利润按期，再谈出表日。</p>
+      </div>
+    </section>
+
+    <section id="now">
+      <h2><span class="num">2</span>当前水位（对照周报 12/15）</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>项</th><th>状态</th><th>对招人的含义</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>M1 数据底座</td>
+              <td>已完成（多平台 ODS / 日批 / 库存等）</td>
+              <td>采数能力已在；缺的是表产量与财务闭环</td>
+            </tr>
+            <tr>
+              <td>销售天表</td>
+              <td>OZ/WB 代码完成待验收；AM/TK/批发因全栈离职延期</td>
+              <td>需要<strong>强工程</strong>把产量拉回来</td>
+            </tr>
+            <tr>
+              <td>库存报表</td>
+              <td>开发完成，验收中</td>
+              <td>需要<strong>业财验数</strong>跟财务/业务收口</td>
+            </tr>
+            <tr>
+              <td>成本 / 费用表</td>
+              <td>按排期 12 月下旬陆续交</td>
+              <td>工程写表 + 业财对净利润口径并行</td>
+            </tr>
+            <tr>
+              <td>财务自动报表</td>
+              <td>相对原排期延期</td>
+              <td>缺懂跨境报表与净利润的人对接财务</td>
+            </tr>
+            <tr>
+              <td>原编制</td>
+              <td>规划为 1+1；全栈已离职</td>
+              <td>实际接近负责人单干 + AI 辅助</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2><span class="num">3</span>为何建议现在就拍板招两人</h2>
+      <div class="card">
+        <p>原半年度口径：M1–M3 按 <strong>1+1</strong>；天表验收后进入月表/对账阶段时建议 <strong>1+2</strong>。</p>
+        <p>现状是：底座已通，却卡在<strong>天表零件与验收</strong>——这正是 1+1 里「全栈」该扛的产量，外加规划里更早需要的「会跟财务把净利润对齐」的能力。全栈离职后，这两块同时缺。</p>
+        <p><strong>现在招两人</strong> = 把「工程产量」和「业财验收」拆开并行，避免只招一个全栈、净利润与自动报表仍堵在负责人一人身上。</p>
+      </div>
+    </section>
+
+    <section id="roles">
+      <h2><span class="num">4</span>建议的两人画像（约 15K / 人）</h2>
+      <div class="duo">
+        <div class="role">
+          <h3>岗位 A · 数据工程 / 全栈偏数据</h3>
+          <div class="pay">薪资约 15K · 到岗即上手</div>
+          <p><strong>干什么</strong></p>
+          <ul>
+            <li>把剩余销售天表、费用/成本表工程落地（AM / TK / 批发等）</li>
+            <li>平台 API → 数仓分层（ODS / DWD / ADS）、调度、补数、告警</li>
+            <li>按数据字典写可复现校验（条数 / 金额勾稽）</li>
+          </ul>
+          <p><strong>画像硬条件</strong></p>
+          <ul>
+            <li>Python 扎实；SQL / 数仓分层有实战</li>
+            <li>能独立对接开放平台或内部系统 API</li>
+            <li>最好接触过阿里云大数据计算 / 调度类产品</li>
+            <li>不必深懂净利润；能按规则把字段落到表</li>
+          </ul>
+        </div>
+        <div class="role">
+          <h3>岗位 B · 跨境业财报表</h3>
+          <div class="pay">薪资约 15K · 到岗即上手</div>
+          <p><strong>干什么</strong></p>
+          <ul>
+            <li>运营天表 / 财务天表 / 库存与费用表的验收与对账</li>
+            <li>打通「售价底座 → 收入 → 成本 → 费用 → 贡献利润 / 净利润」口径</li>
+            <li>对接财务做自动报表指标与差异解释；回写规则</li>
+          </ul>
+          <p><strong>画像硬条件</strong></p>
+          <ul>
+            <li>做过跨境电商数据报表（Ozon / WB / Amazon / TK 至少两类）</li>
+            <li>懂财务净利润拆解，能和财务对差异</li>
+            <li>强 SQL + 验数；会一点 Python / BI 更佳</li>
+            <li>不要纯传话岗：必须能自己出数、自己对账</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p><strong>分工一句话：</strong>A 负责「表能不能按时做出来」；B 负责「表对不对、净利润能不能签字」；负责人抓架构、跨部门与优先级。</p>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2><span class="num">5</span>编制对比（给决策用）</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>选择</th><th>约 1 月底可合理预期</th><th>风险</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>不招 / 继续单干</b></td>
+              <td>日批维持；OZ/WB+库存慢慢验收；AM/TK/批发与财务自动报表继续拖</td>
+              <td>天表阶段拉长；「10 号」无零件可压</td>
+            </tr>
+            <tr>
+              <td><b>只招 A（工程）</b></td>
+              <td>销售/费用表产量明显回升</td>
+              <td>净利润与财务自动报表验收仍慢</td>
+            </tr>
+            <tr>
+              <td><b>只招 B（业财）</b></td>
+              <td>验收与净利润口径加快</td>
+              <td>多平台工程仍挤在负责人</td>
+            </tr>
+            <tr>
+              <td><b>同时招 A + B（建议）</b></td>
+              <td>天表零件与验收并行；财务自动报表有人对接；半年度后半（月表/对账/往 10 号挤）可按原叙事推进</td>
+              <td>人力成本约 +3 万/月；需 HR 立刻启动</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:12px">预算示意：两人约 15K → 人力约 <strong>3 万/月</strong>（未含社保等）；具体以 HR 定级为准。</p>
+      </div>
+    </section>
+
+    <section id="decide" class="ask">
+      <h2>请老板决策</h2>
+      <p class="muted">本页目标不是讨论技术细节，而是拍板编制与启动时机。</p>
+      <div class="opts">
+        <div class="opt">
+          <div class="badge">建议<br>选项</div>
+          <div>
+            <strong>立即启动招聘 A + B 两人</strong>（各约 15K）<br>
+            <span class="muted">HR 本周发岗；负责人出 JD 与面试题；目标尽快到岗接手天表产量与净利润验收。</span>
+          </div>
+        </div>
+        <div class="opt secondary">
+          <div class="badge">备选</div>
+          <div>
+            <strong>先招其中一个</strong>：若只能先批 1 人——工程产量更紧则先 A；财务自动报表/净利润更紧则先 B。<br>
+            <span class="muted">请老板标明优先顺序。</span>
+          </div>
+        </div>
+        <div class="opt warn">
+          <div class="badge">暂缓</div>
+          <div>
+            <strong>暂不招人</strong>：接受销售天表与财务自动报表继续延期，出表节奏目标相应后移。<br>
+            <span class="muted">请书面确认可接受的延期范围。</span>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:16px"><strong>需要老板当场明确的三句话：</strong></p>
+      <ol>
+        <li>是否同意现在招 <strong>2 人</strong>？</li>
+        <li>薪资上限是否按 <strong>约 15K / 人</strong>？</li>
+        <li>若只批 1 人，优先 <strong>A 工程</strong> 还是 <strong>B 业财</strong>？</li>
+      </ol>
+    </section>
+
+    <p class="foot">
+      材料来源：入职后半年度规划（天表先行 / 多口径 / 净利润）· 周报 2026-12-01 / 12-08 / 12-15 · 人员口径补充<br>
+      网页：<code>docs/人员编制决策-老板汇报-2026-12.html</code> · 同步根目录 <code>staffing.html</code>
+    </p>
+  </div>
+</body>
+</html>
